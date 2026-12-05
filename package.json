@@ -1,0 +1,21 @@
+{
+  "name": "dylia-pilotage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pilotage quotidien du supermarché Dylia Market (Cloudflare Pages + Functions + D1)",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "test": "node --test",
+    "db:migrer:local": "wrangler d1 migrations apply DB --local",
+    "db:seed:local": "wrangler d1 execute DB --local --file=db/seed/base.sql",
+    "db:migrer:test": "wrangler d1 migrations apply DB --remote --preview",
+    "db:seed:test": "wrangler d1 execute DB --remote --preview --file=db/seed/base.sql",
+    "db:migrer:prod": "wrangler d1 migrations apply DB --remote",
+    "db:seed:prod": "wrangler d1 execute DB --remote --file=db/seed/base.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

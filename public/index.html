@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dylia Market – Pilotage</title>
+  <style>
+    :root { --fond:#f6f7f9; --texte:#1c2530; --carte:#fff; --ok:#1a7f4b; --ko:#b3261e; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fond:#12161b; --texte:#e8ecf1; --carte:#1c232b; --ok:#4cc38a; --ko:#ff8a80; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, sans-serif; background:var(--fond); color:var(--texte);
+           min-height:100vh; display:grid; place-items:center; padding:1rem; }
+    main { background:var(--carte); border-radius:12px; padding:1.5rem; max-width:28rem; width:100%;
+           box-shadow:0 1px 4px rgba(0,0,0,.12); }
+    h1 { margin:0 0 .25rem; font-size:1.4rem; }
+    p { margin:.25rem 0; }
+    #etat { margin-top:1rem; font-weight:600; }
+    .ok { color:var(--ok); } .ko { color:var(--ko); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Dylia Market</h1>
+    <p>Pilotage quotidien du supermarché</p>
+    <p id="etat">Vérification de l’API…</p>
+  </main>
+  <script>
+    const etat = document.getElementById('etat');
+    fetch('/api/sante')
+      .then(r => r.json())
+      .then(d => {
+        if (d.ok) { etat.textContent = 'API et base de données : OK (' + d.familles + ' familles)'; etat.className = 'ok'; }
+        else { etat.textContent = d.erreur; etat.className = 'ko'; }
+      })
+      .catch(() => { etat.textContent = 'API injoignable'; etat.className = 'ko'; });
+  </script>
+</body>
+</html>
