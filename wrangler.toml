@@ -9,7 +9,7 @@ pages_build_output_dir = "public"
 binding = "DB"
 database_name = "dylia-pilotage"
 # Production : remplacer par l'identifiant donné par « wrangler d1 create dylia-pilotage »
-database_id = "REMPLACER_PAR_ID_PRODUCTION"
+database_id = "346fd538-44f9-4932-84d8-60b061b26c7e"
 # Aperçus (branche dev) : remplacer par l'identifiant de la base de test
-preview_database_id = "REMPLACER_PAR_ID_TEST"
+preview_database_id = "adc4d4c2-2dcc-469e-895c-93b6d49e0957"
 migrations_dir = "db/migrations"
